@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QURO — Clinical intelligence, perfected.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight: #080E1A;
+  --deep-navy: #0D1829;
+  --navy: #1E3A5F;
+  --navy-light: #2A4F7F;
+  --teal: #2E9CCA;
+  --teal-glow: rgba(46,156,202,0.15);
+  --coral: #FF6B6B;
+  --coral-glow: rgba(255,107,107,0.15);
+  --gold: #C9A96E;
+  --gold-glow: rgba(201,169,110,0.15);
+  --sage: #88B0A4;
+  --lavender: #9B7EBD;
+  --burgundy: #8B2C3F;
+  --text-primary: #F0EDE6;
+  --text-secondary: rgba(240,237,230,0.6);
+  --text-muted: rgba(240,237,230,0.35);
+  --border: rgba(240,237,230,0.08);
+  --border-hover: rgba(46,156,202,0.4);
+  --card-bg: rgba(255,255,255,0.03);
+  --card-bg-hover: rgba(255,255,255,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--midnight);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Ambient background */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(46,156,202,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(255,107,107,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(201,169,110,0.03) 0%, transparent 40%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Grain texture */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:24px 0;
+  transition:all 0.4s ease;
+}
+nav.scrolled {
+  padding:16px 0;
+  background:rgba(8,14,26,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner {
+  max-width:1280px; margin:0 auto; padding:0 40px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.logo {
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none;
+}
+.logo-q {
+  width:38px; height:38px;
+  background:linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces', serif;
+  font-size:1.4rem; font-weight:700;
+  color:white;
+  box-shadow:0 0 20px rgba(46,156,202,0.3);
+  position:relative;
+}
+.logo-q::after {
+  content:'';
+  position:absolute; inset:-1px;
+  border-radius:11px;
+  background:linear-gradient(135deg, rgba(46,156,202,0.5), transparent);
+  z-index:-1;
+}
+.logo-text {
+  font-family:'Fraunces', serif;
+  font-size:1.5rem; font-weight:600;
+  color:var(--text-primary);
+  letter-spacing:0.1em;
+}
+.nav-links {
+  display:flex; align-items:center; gap:36px; list-style:none;
+}
+.nav-links a {
+  color:var(--text-secondary);
+  text-decoration:none; font-size:0.9rem; font-weight:500;
+  transition:color 0.2s;
+  letter-spacing:0.02em;
+}
+.nav-links a:hover { color:var(--teal); }
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 24px; border-radius:999px;
+  font-family:'Manrope', sans-serif;
+  font-weight:600; font-size:0.9rem;
+  text-decoration:none; cursor:pointer;
+  border:none; transition:all 0.25s ease;
+}
+.btn-primary {
+  background:var(--teal);
+  color:white;
+  box-shadow:0 0 24px rgba(46,156,202,0.3);
+}
+.btn-primary:hover {
+  background:#3AAED8;
+  box-shadow:0 0 36px rgba(46,156,202,0.5);
+  transform:translateY(-1px);
+}
+.btn-outline {
+  background:transparent;
+  color:var(--text-primary);
+  border:1px solid var(--border);
+}
+.btn-outline:hover {
+  border-color:var(--teal);
+  color:var(--teal);
+}
+.btn-lg { padding:16px 36px; font-size:1rem; }
+.btn-coral {
+  background:var(--coral);
+  color:white;
+  box-shadow:0 0 24px rgba(255,107,107,0.3);
+}
+.btn-coral:hover {
+  background:#FF8080;
+  box-shadow:0 0 36px rgba(255,107,107,0.5);
+  transform:translateY(-1px);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:140px 0 100px;
+  position:relative; z-index:1;
+}
+.hero-inner {
+  max-width:1280px; margin:0 auto; padding:0 40px;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:center;
+}
+.hero-left { position:relative; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 16px;
+  background:rgba(46,156,202,0.1);
+  border:1px solid rgba(46,156,202,0.2);
+  border-radius:999px;
+  font-size:0.8rem; font-weight:600;
+  color:var(--teal);
+  letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:28px;
+}
+.hero-eyebrow::before {
+  content:'●'; font-size:0.5rem;
+  animation:blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-family:'Fraunces', serif;
+  font-size:clamp(3rem, 5.5vw, 5rem);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  margin-bottom:28px;
+  color:var(--text-primary);
+}
+.hero h1 em {
+  font-style:italic;
+  font-weight:300;
+  color:var(--teal);
+}
+.hero h1 .coral { color:var(--coral); }
+.hero-sub {
+  font-size:1.15rem;
+  color:var(--text-secondary);
+  max-width:520px;
+  line-height:1.65;
+  margin-bottom:44px;
+}
+.hero-ctas {
+  display:flex; gap:16px; flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.hero-trust {
+  display:flex; align-items:center; gap:20px;
+  flex-wrap:wrap;
+}
+.trust-pill {
+  display:flex; align-items:center; gap:6px;
+  font-size:0.8rem; color:var(--text-muted);
+  font-weight:500;
+}
+.trust-pill::before { content:'✓'; color:var(--teal); font-weight:700; }
+
+/* Hero right — The Q */
+.hero-right {
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.hero-q-container {
+  position:relative; width:360px; height:360px;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-q-ring {
+  position:absolute; inset:0;
+  border-radius:50%;
+  border:1px solid rgba(46,156,202,0.15);
+  animation:rotate 20s linear infinite;
+}
+.hero-q-ring::before {
+  content:'';
+  position:absolute; top:-4px; left:50%;
+  transform:translateX(-50%);
+  width:8px; height:8px;
+  background:var(--teal);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--teal);
+}
+.hero-q-ring-2 {
+  position:absolute; inset:24px;
+  border-radius:50%;
+  border:1px solid rgba(255,107,107,0.1);
+  animation:rotate 15s linear infinite reverse;
+}
+@keyframes rotate { to{transform:rotate(360deg)} }
+
+.hero-q-main {
+  font-family:'Fraunces', serif;
+  font-size:14rem; font-weight:700;
+  color:transparent;
+  background:linear-gradient(135deg, var(--teal) 0%, rgba(46,156,202,0.3) 50%, var(--coral) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  line-height:1;
+  position:relative; z-index:2;
+  filter:drop-shadow(0 0 60px rgba(46,156,202,0.2));
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* Floating stat cards */
+.stat-float {
+  position:absolute;
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px 20px;
+  z-index:3;
+}
+.stat-float-1 { top:20px; right:-20px; }
+.stat-float-2 { bottom:40px; left:-40px; }
+.stat-float-3 { top:50%; right:-60px; transform:translateY(-50%); }
+.sf-number {
+  font-family:'Fraunces', serif;
+  font-size:1.75rem; font-weight:600;
+  color:var(--teal); line-height:1;
+}
+.sf-label { font-size:0.75rem; color:var(--text-muted); margin-top:2px; }
+
+/* ─── STATS STRIP ─── */
+.stats-strip {
+  position:relative; z-index:1;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:40px 0;
+  background:rgba(255,255,255,0.01);
+}
+.stats-inner {
+  max-width:1280px; margin:0 auto; padding:0 40px;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-item {
+  padding:0 40px;
+  text-align:center;
+  position:relative;
+}
+.stat-item:not(:last-child)::after {
+  content:''; position:absolute;
+  right:0; top:10%; height:80%; width:1px;
+  background:var(--border);
+}
+.stat-big {
+  font-family:'Fraunces', serif;
+  font-size:2.75rem; font-weight:600;
+  color:var(--text-primary); line-height:1;
+  margin-bottom:8px;
+}
+.stat-big span { color:var(--teal); }
+.stat-desc { font-size:0.85rem; color:var(--text-secondary); font-weight:500; }
+
+/* ─── SECTION BASE ─── */
+section { position:relative; z-index:1; }
+.container { max-width:1280px; margin:0 auto; padding:0 40px; }
+.section-pad { padding:120px 0; }
+.section-head { text-align:center; margin-bottom:72px; }
+.section-head h2 {
+  font-family:'Fraunces', serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:600; letter-spacing:-0.02em;
+  color:var(--text-primary); margin-bottom:16px;
+  line-height:1.1;
+}
+.section-head h2 em { font-style:italic; font-weight:300; color:var(--teal); }
+.section-head p { font-size:1.1rem; color:var(--text-secondary); max-width:560px; margin:0 auto; line-height:1.6; }
+.chip {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 14px; border-radius:999px;
+  background:rgba(46,156,202,0.1);
+  border:1px solid rgba(46,156,202,0.2);
+  font-size:0.75rem; font-weight:700; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--teal);
+  margin-bottom:16px;
+}
+
+/* ─── PAIN POINTS ─── */
+.pain { background:var(--deep-navy); }
+.pain-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+  background:var(--border); border-radius:20px; overflow:hidden;
+}
+.pain-card {
+  background:var(--deep-navy);
+  padding:40px 36px;
+  transition:all 0.3s ease;
+  position:relative; overflow:hidden;
+}
+.pain-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--teal), var(--coral));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.pain-card:hover::before { transform:scaleX(1); }
+.pain-card:hover { background:rgba(46,156,202,0.04); }
+.pain-num {
+  font-family:'Fraunces', serif;
+  font-size:3rem; font-weight:700;
+  color:var(--border); line-height:1;
+  margin-bottom:16px;
+}
+.pain-quote {
+  font-family:'Fraunces', serif;
+  font-size:1.2rem; font-style:italic;
+  color:var(--text-primary); margin-bottom:12px;
+  line-height:1.3;
+}
+.pain-text { font-size:0.9rem; color:var(--text-secondary); line-height:1.55; }
+
+/* ─── FOUNDER ─── */
+.founder-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center;
+}
+.founder-photo {
+  aspect-ratio:3/4;
+  background:linear-gradient(135deg, var(--deep-navy) 0%, var(--navy) 100%);
+  border-radius:24px;
+  border:1px solid var(--border);
+  position:relative; overflow:hidden;
+  display:flex; align-items:flex-end;
+  box-shadow:0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
+}
+.founder-photo img {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover; object-position:center top;
+  z-index:0;
+}
+.founder-photo-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(8,14,26,0.9) 0%, transparent 50%);
+  z-index:1;
+}
+.founder-content .chip { margin-bottom:20px; }
+.founder-content h2 {
+  font-family:'Fraunces', serif;
+  font-size:2.8rem; font-weight:600; line-height:1.1;
+  letter-spacing:-0.02em; color:var(--text-primary);
+  margin-bottom:28px;
+}
+.founder-content h2 em { font-style:italic; color:var(--teal); font-weight:300; }
+.founder-content p {
+  font-size:1.05rem; color:var(--text-secondary);
+  line-height:1.7; margin-bottom:20px;
+}
+.founder-creds {
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:32px;
+}
+.cred-tag {
+  padding:6px 14px; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border); border-radius:999px;
+  font-size:0.8rem; color:var(--text-secondary); font-weight:600;
+}
+
+/* ─── ASSISTANTS ─── */
+.assistants-bg { background:var(--deep-navy); }
+.assistants-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+.assistant-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:20px; padding:36px;
+  transition:all 0.35s ease;
+  position:relative; overflow:hidden;
+  cursor:pointer;
+}
+.assistant-card::after {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:var(--ac);
+  opacity:0.7;
+}
+.assistant-card:hover {
+  background:var(--card-bg-hover);
+  border-color:var(--ac);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px var(--ac);
+}
+.ac-icon {
+  width:52px; height:52px;
+  background:color-mix(in srgb, var(--ac) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; margin-bottom:20px;
+}
+.ac-header { display:flex; align-items:baseline; gap:10px; margin-bottom:4px; }
+.ac-name {
+  font-family:'Fraunces', serif;
+  font-size:1.5rem; font-weight:600;
+  color:var(--ac);
+}
+.ac-role { font-size:0.8rem; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; }
+.ac-tagline {
+  font-size:0.95rem; color:var(--text-secondary);
+  margin:12px 0 20px; line-height:1.5;
+  font-style:italic;
+}
+.ac-divider { height:1px; background:var(--border); margin:20px 0; }
+.ac-meta-label {
+  font-size:0.7rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--ac); margin-bottom:6px;
+}
+.ac-meta-text { font-size:0.875rem; color:var(--text-secondary); line-height:1.5; }
+
+/* Last card — special */
+.assistant-card-cta {
+  background:linear-gradient(135deg, rgba(46,156,202,0.08) 0%, rgba(255,107,107,0.05) 100%);
+  border:1px dashed rgba(46,156,202,0.3);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  min-height:300px;
+}
+.cta-plus { font-size:3rem; color:var(--teal); opacity:0.5; margin-bottom:16px; }
+.cta-title {
+  font-family:'Fraunces', serif;
+  font-size:1.3rem; color:var(--text-primary); margin-bottom:8px;
+}
+.cta-text { font-size:0.875rem; color:var(--text-secondary); margin-bottom:24px; }
+
+/* ─── HOW IT WORKS ─── */
+.steps-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  position:relative;
+}
+.steps-grid::before {
+  content:'';
+  position:absolute; top:32px; left:12.5%; right:12.5%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--teal), transparent);
+  opacity:0.3;
+}
+.step { padding:0 32px; text-align:center; }
+.step-circle {
+  width:64px; height:64px; border-radius:50%;
+  background:rgba(46,156,202,0.1);
+  border:1px solid rgba(46,156,202,0.3);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 24px;
+  font-family:'Fraunces', serif;
+  font-size:1.5rem; font-weight:600; color:var(--teal);
+  position:relative; z-index:1;
+  box-shadow:0 0 24px rgba(46,156,202,0.15);
+}
+.step h3 {
+  font-family:'Fraunces', serif;
+  font-size:1.2rem; font-weight:600;
+  color:var(--text-primary); margin-bottom:10px;
+}
+.step p { font-size:0.875rem; color:var(--text-secondary); line-height:1.6; }
+
+/* ─── TRUST ─── */
+.trust-bg {
+  background:linear-gradient(135deg, var(--deep-navy) 0%, rgba(46,156,202,0.05) 100%);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.trust-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:48px;
+}
+.trust-card { text-align:center; }
+.trust-icon {
+  font-size:2.5rem; margin-bottom:16px;
+  display:block;
+  filter:drop-shadow(0 0 12px rgba(46,156,202,0.3));
+}
+.trust-card h3 {
+  font-family:'Fraunces', serif;
+  font-size:1.3rem; color:var(--text-primary); margin-bottom:10px;
+}
+.trust-card p { font-size:0.9rem; color:var(--text-secondary); line-height:1.6; }
+
+/* ─── PRICING ─── */
+.pricing-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:24px; max-width:1100px; margin:0 auto;
+}
+.price-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:24px; padding:40px 36px;
+  transition:all 0.3s ease;
+  position:relative;
+}
+.price-card.featured {
+  background:rgba(46,156,202,0.06);
+  border-color:var(--teal);
+  box-shadow:0 0 60px rgba(46,156,202,0.1);
+  transform:scale(1.04);
+}
+.featured-badge {
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  background:var(--teal); color:white;
+  padding:5px 18px; border-radius:999px;
+  font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+}
+.price-tier {
+  font-size:0.75rem; font-weight:700; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--text-muted); margin-bottom:12px;
+}
+.price-amount {
+  font-family:'Fraunces', serif;
+  font-size:3.5rem; font-weight:600;
+  color:var(--text-primary); line-height:1;
+}
+.price-amount span { font-size:1.5rem; color:var(--text-secondary); }
+.price-period { font-size:0.875rem; color:var(--text-muted); margin:6px 0 28px; }
+.price-features { list-style:none; margin-bottom:32px; }
+.price-features li {
+  padding:10px 0; display:flex; align-items:center; gap:10px;
+  font-size:0.9rem; color:var(--text-secondary);
+  border-bottom:1px solid var(--border);
+}
+.price-features li:last-child { border-bottom:none; }
+.price-features li::before { content:'✓'; color:var(--teal); font-weight:700; flex-shrink:0; }
+.price-card .btn { width:100%; justify-content:center; }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  background:linear-gradient(135deg, var(--navy) 0%, var(--deep-navy) 50%, rgba(255,107,107,0.05) 100%);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.cta-band h2 {
+  font-family:'Fraunces', serif;
+  font-size:clamp(2rem,5vw,4rem);
+  font-weight:600; line-height:1.1; letter-spacing:-0.02em;
+  color:var(--text-primary); margin-bottom:20px;
+}
+.cta-band h2 em { font-style:italic; font-weight:300; color:var(--teal); }
+.cta-band p { font-size:1.1rem; color:var(--text-secondary); margin-bottom:40px; max-width:560px; margin-left:auto; margin-right:auto; }
+.cta-buttons { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
+.cta-trust { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:var(--midnight);
+  border-top:1px solid var(--border);
+  padding:60px 0 32px;
+}
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px; margin-bottom:48px;
+}
+.footer-brand-name {
+  font-family:'Fraunces', serif;
+  font-size:1.8rem; font-weight:700; letter-spacing:0.08em;
+  color:var(--text-primary); margin-bottom:8px;
+}
+.footer-tagline { font-size:0.875rem; color:var(--text-muted); font-style:italic; margin-bottom:16px; }
+.footer-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.6; }
+footer h4 { font-size:0.8rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:16px; }
+footer ul { list-style:none; }
+footer li { margin-bottom:10px; }
+footer a { color:var(--text-secondary); text-decoration:none; font-size:0.875rem; transition:color 0.2s; }
+footer a:hover { color:var(--teal); }
+.footer-bottom {
+  padding-top:24px; border-top:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.footer-bottom p { font-size:0.8rem; color:var(--text-muted); }
+.footer-badges { display:flex; gap:12px; }
+.badge {
+  padding:4px 12px; border-radius:999px;
+  border:1px solid var(--border); font-size:0.7rem;
+  color:var(--text-muted); font-weight:600;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .hero-inner { grid-template-columns:1fr; gap:60px; text-align:center; }
+  .hero-q-container { width:280px; height:280px; }
+  .hero-q-main { font-size:10rem; }
+  .hero-sub { margin:0 auto 44px; }
+  .hero-right { justify-content:center; }
+  .founder-grid { grid-template-columns:1fr; gap:48px; }
+  .assistants-grid { grid-template-columns:repeat(2,1fr); }
+  .stats-inner { grid-template-columns:repeat(2,1fr); }
+  .stat-item:nth-child(2)::after { display:none; }
+}
+@media(max-width:768px){
+  .nav-links a:not(.btn) { display:none; }
+  .pain-grid { grid-template-columns:1fr; gap:0; }
+  .steps-grid { grid-template-columns:repeat(2,1fr); gap:40px; }
+  .steps-grid::before { display:none; }
+  .trust-grid { grid-template-columns:1fr; gap:32px; }
+  .pricing-grid { grid-template-columns:1fr; }
+  .price-card.featured { transform:none; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+}
+@media(max-width:480px){
+  .stats-inner { grid-template-columns:1fr 1fr; }
+  .hero-ctas { flex-direction:column; align-items:center; }
+  .assistants-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-q">Q</span>
+      <span class="logo-text">QURO</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#" class="btn btn-outline">Sign in</a></li>
+      <li><a href="#" class="btn btn-primary">Start Free Trial</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Built by an NHS Urology Registrar</div>
+      <h1>
+        The <em>cure</em> for<br>
+        clinical <span class="coral">admin.</span>
+      </h1>
+      <p class="hero-sub">
+        AI tools that give urologists their time back. NHS-safe, GDPR-compliant, tested in real clinics by a working doctor.
+      </p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-coral btn-lg">Start Free Trial</a>
+        <a href="#tools" class="btn btn-outline btn-lg">Meet the tools →</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-pill">14-day free trial</span>
+        <span class="trust-pill">No card required</span>
+        <span class="trust-pill">GDPR compliant</span>
+        <span class="trust-pill">NHS-safe</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-q-container">
+        <div class="hero-q-ring"></div>
+        <div class="hero-q-ring-2"></div>
+        <div class="hero-q-main">Q</div>
+
+        <div class="stat-float stat-float-1">
+          <div class="sf-number">5h+</div>
+          <div class="sf-label">Saved per week</div>
+        </div>
+        <div class="stat-float stat-float-2">
+          <div class="sf-number">95%</div>
+          <div class="sf-label">Letter accuracy</div>
+        </div>
+        <div class="stat-float stat-float-3">
+          <div class="sf-number">7</div>
+          <div class="sf-label">AI assistants</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-big"><span>5+</span> hrs</div>
+      <div class="stat-desc">Saved every week</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-big"><span>95</span>%</div>
+      <div class="stat-desc">Letter review accuracy</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-big"><span>100</span>%</div>
+      <div class="stat-desc">GDPR compliant</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-big">NHS</div>
+      <div class="stat-desc">Clinician-built &amp; tested</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="chip">Sound familiar?</div>
+      <h2>Your week shouldn't<br><em>look like this</em></h2>
+      <p>If any of these feel true, you're not alone — and there's a better way.</p>
+    </div>
+    <div class="pain-grid reveal">
+      <div class="pain-card">
+        <div class="pain-num">01</div>
+        <p class="pain-quote">"I'm still writing letters at 10 PM"</p>
+        <p class="pain-text">You finished clinic six hours ago. The letters are still waiting.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">02</div>
+        <p class="pain-quote">"I dread admin sessions"</p>
+        <p class="pain-text">Two hours blocked out. Twelve letters waiting. You'd rather operate.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">03</div>
+        <p class="pain-quote">"I'm chasing the same results weekly"</p>
+        <p class="pain-text">Did that CT come back? Was the PSA actioned? You can't remember.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">04</div>
+        <p class="pain-quote">"Biopsy results are falling through cracks"</p>
+        <p class="pain-text">Histology back. Nobody told the patient. It keeps happening.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">05</div>
+        <p class="pain-quote">"MDT prep eats my weekends"</p>
+        <p class="pain-text">Saturday mornings reading scans. Writing summaries. Again.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">06</div>
+        <p class="pain-quote">"I feel constantly behind"</p>
+        <p class="pain-text">Every week starts already overwhelmed. Every week ends the same way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="section-pad">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-photo reveal">
+        <img src="20230413_175709-01.jpeg" alt="Dr George Shaker — NHS Urology Registrar">
+        <div class="founder-photo-overlay"></div>
+      </div>
+      <div class="founder-content reveal">
+        <div class="chip">From the founder</div>
+        <h2>Built by someone who <em>lives</em> this workflow</h2>
+        <p>
+          I'm Dr George Shaker. I'm an NHS urology registrar in the North East. I built QURO because I was spending 3 hours every week on admin that had nothing to do with patients.
+        </p>
+        <p>
+          Every tool in QURO solves a problem I personally face. I test each one in my own clinics before anyone else uses them. This isn't tech with a medical theme — it's clinical tools built by a clinician.
+        </p>
+        <p>
+          If you're a urologist who's tired of evenings lost to admin, I built this for you.
+        </p>
+        <div class="founder-creds">
+          <span class="cred-tag">MRCS</span>
+          <span class="cred-tag">FEBU Part 1</span>
+          <span class="cred-tag">BAUS Member</span>
+          <span class="cred-tag">EAU Member</span>
+          <span class="cred-tag">NHS ST5 Urology</span>
+          <span class="cred-tag">3 First-Author Publications</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANTS -->
+<section class="assistants-bg section-pad" id="tools">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="chip">The QURO Suite</div>
+      <h2>Seven AI assistants.<br><em>Seven problems solved.</em></h2>
+      <p>Each one built for a specific pain point in your clinical week.</p>
+    </div>
+    <div class="assistants-grid">
+
+      <div class="assistant-card reveal" style="--ac: #2E9CCA;">
+        <div class="ac-icon">📝</div>
+        <div class="ac-header">
+          <span class="ac-name">Drafty</span>
+          <span class="ac-role">Letter Wizard</span>
+        </div>
+        <p class="ac-tagline">"Reviews your letters in 5 seconds. Catches what you miss."</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">The Problem</div>
+        <p class="ac-meta-text">10–15 letters per admin session. Each one taking 5–8 minutes. Errors slipping through.</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">Time Saved</div>
+        <p class="ac-meta-text" style="color:#2E9CCA; font-weight:600;">40–60 mins per session</p>
+      </div>
+
+      <div class="assistant-card reveal" style="--ac: #88B0A4;">
+        <div class="ac-icon">🎙️</div>
+        <div class="ac-header">
+          <span class="ac-name">Voxie</span>
+          <span class="ac-role">Voice Genius</span>
+        </div>
+        <p class="ac-tagline">"Talk for 60 seconds. Get a complete letter."</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">The Problem</div>
+        <p class="ac-meta-text">Dictation cycles taking days. Letters piling up. Patients waiting.</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">Time Saved</div>
+        <p class="ac-meta-text" style="color:#88B0A4; font-weight:600;">2–3 hrs per clinic</p>
+      </div>
+
+      <div class="assistant-card reveal" style="--ac: #C9A96E;">
+        <div class="ac-icon">🔍</div>
+        <div class="ac-header">
+          <span class="ac-name">Tracker</span>
+          <span class="ac-role">Results Detective</span>
+        </div>
+        <p class="ac-tagline">"Never lose a result again. Sleep better at weekends."</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">The Problem</div>
+        <p class="ac-meta-text">Pending CTs, MRIs, PSAs falling through the cracks. Patients missed.</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">Time Saved</div>
+        <p class="ac-meta-text" style="color:#C9A96E; font-weight:600;">30–60 mins per day</p>
+      </div>
+
+      <div class="assistant-card reveal" style="--ac: #FF6B6B;">
+        <div class="ac-icon">🩸</div>
+        <div class="ac-header">
+          <span class="ac-name">Haemy</span>
+          <span class="ac-role">Hematuria Specialist</span>
+        </div>
+        <p class="ac-tagline">"Hematuria clinics, simplified. Referral to letter, in one tool."</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">The Problem</div>
+        <p class="ac-meta-text">12–15 patients. Each needs flexi, USS, cytology, CT, follow-up. Chaos.</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">Time Saved</div>
+        <p class="ac-meta-text" style="color:#FF6B6B; font-weight:600;">90 mins per clinic</p>
+      </div>
+
+      <div class="assistant-card reveal" style="--ac: #9B7EBD;">
+        <div class="ac-icon">🛡️</div>
+        <div class="ac-header">
+          <span class="ac-name">Cysti</span>
+          <span class="ac-role">rUTI Specialist</span>
+        </div>
+        <p class="ac-tagline">"Breaks the UTI cycle. Patient by patient."</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">The Problem</div>
+        <p class="ac-meta-text">Recurrent UTI clinics need pattern recognition, risk stratification, and tailored plans.</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">Time Saved</div>
+        <p class="ac-meta-text" style="color:#9B7EBD; font-weight:600;">8 mins per consultation</p>
+      </div>
+
+      <div class="assistant-card reveal" style="--ac: #8B2C3F;">
+        <div class="ac-icon">🎗️</div>
+        <div class="ac-header">
+          <span class="ac-name">Onco</span>
+          <span class="ac-role">Oncology Expert</span>
+        </div>
+        <p class="ac-tagline">"Cancer pathways, simplified. Diagnosis to surveillance."</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">The Problem</div>
+        <p class="ac-meta-text">Prostate, bladder, renal, testicular — every cancer pathway needs perfect tracking.</p>
+        <div class="ac-divider"></div>
+        <div class="ac-meta-label">Time Saved</div>
+        <p class="ac-meta-text" style="color:#8B2C3F; font-weight:600;">MDT prep: 2hrs → 25 mins</p>
+      </div>
+
+      <div class="assistant-card assistant-card-cta reveal">
+        <div class="cta-plus">+</div>
+        <div class="cta-title">More coming monthly</div>
+        <p class="cta-text">Briefy, stone clinic, andrology, and more — built based on what urologists actually need.</p>
+        <a href="#" class="btn btn-outline">Suggest a tool →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-pad" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="chip">The process</div>
+      <h2>Simple.<br><em>Honest. Risk-free.</em></h2>
+      <p>From signing up to saving time in four steps.</p>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h3>Try free for 14 days</h3>
+        <p>No credit card. No commitment. Full access to every tool from day one.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h3>Use on real clinic days</h3>
+        <p>The only test that matters: does it actually save you time on real work?</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h3>Track your time saved</h3>
+        <p>If you haven't saved 3+ hours per week, it's not working — and you don't pay.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <h3>Continue or cancel</h3>
+        <p>£50/month if it's worth it. One-click cancel if it's not. No awkward conversations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust-bg section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="chip">Built right</div>
+      <h2>NHS principles<br><em>at the core</em></h2>
+    </div>
+    <div class="trust-grid reveal">
+      <div class="trust-card">
+        <span class="trust-icon">🛡️</span>
+        <h3>GDPR Compliant</h3>
+        <p>All patient data anonymized before AI processing. No identifiable information ever leaves your device. Aligned with Caldicott Principles.</p>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">🏥</span>
+        <h3>NHS-Safe</h3>
+        <p>Designed by an NHS clinician who understands the rules. Aligned with NHS Digital Standards. No unauthorized data sharing.</p>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">👨‍⚕️</span>
+        <h3>Clinician-Built</h3>
+        <p>Every tool tested in real NHS clinics by a working urologist. Not a tech founder. A doctor who uses these tools himself every week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section-pad" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="chip">Pricing</div>
+      <h2>Simple.<br><em>Honest pricing.</em></h2>
+      <p>No hidden fees. No long contracts. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid reveal">
+
+      <div class="price-card">
+        <div class="price-tier">Free Trial</div>
+        <div class="price-amount">£<span style="color:var(--text-primary)">0</span></div>
+        <div class="price-period">14 days, no card required</div>
+        <ul class="price-features">
+          <li>Full access to all 7 tools</li>
+          <li>No credit card needed</li>
+          <li>No commitment whatsoever</li>
+          <li>Cancel with one click</li>
+        </ul>
+        <a href="#" class="btn btn-outline">Start Free Trial</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="price-tier">Individual</div>
+        <div class="price-amount">£<span style="color:var(--text-primary)">50</span></div>
+        <div class="price-period">per month · or £500/year (save £100)</div>
+        <ul class="price-features">
+          <li>All 7 AI assistants</li>
+          <li>Unlimited use</li>
+          <li>New tools added monthly</li>
+          <li>Priority email support</li>
+          <li>Cancel anytime, one click</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Start 14-Day Trial</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Department</div>
+        <div class="price-amount" style="font-size:2rem;">Contact us</div>
+        <div class="price-period">custom pricing for teams</div>
+        <ul class="price-features">
+          <li>Trust-wide deployment</li>
+          <li>Training and onboarding</li>
+          <li>Dedicated support</li>
+          <li>Custom integrations</li>
+          <li>Volume discounts</li>
+        </ul>
+        <a href="#" class="btn btn-outline">Talk to Dr George</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-band section-pad">
+  <div class="container">
+    <h2 class="reveal">Ready to get<br><em>your time back?</em></h2>
+    <p class="reveal">Stop writing letters at 10 PM. Stop chasing the same results. Try QURO free for 14 days.</p>
+    <div class="cta-buttons reveal">
+      <a href="#" class="btn btn-coral btn-lg">Start Free Trial</a>
+      <a href="#" class="btn btn-outline btn-lg">Book a 15-min demo</a>
+    </div>
+    <div class="cta-trust reveal">
+      <span class="trust-pill">14 days free</span>
+      <span class="trust-pill">No card required</span>
+      <span class="trust-pill">Cancel anytime</span>
+      <span class="trust-pill">Built by Dr George Shaker</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">QURO</div>
+        <div class="footer-tagline">Clinical intelligence, perfected.</div>
+        <p class="footer-desc">AI tools for NHS urologists. Built by Dr George Shaker, NHS Urology Registrar. Helping clinicians reclaim time from admin so they can focus on what matters.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="#">📝 Drafty</a></li>
+          <li><a href="#">🎙️ Voxie</a></li>
+          <li><a href="#">🔍 Tracker</a></li>
+          <li><a href="#">🩸 Haemy</a></li>
+          <li><a href="#">🛡️ Cysti</a></li>
+          <li><a href="#">🎗️ Onco</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://drgeorgeshaker.com">Dr George Shaker</a></li>
+          <li><a href="#">About QURO</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="mailto:hello@quro.co.uk">hello@quro.co.uk</a></li>
+          <li><a href="#">quro.co.uk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 QURO · A product of Dr George Shaker · All rights reserved</p>
+      <div class="footer-badges">
+        <span class="badge">GDPR</span>
+        <span class="badge">NHS-Safe</span>
+        <span class="badge">Caldicott</span>
+        <span class="badge">Clinician-Built</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
